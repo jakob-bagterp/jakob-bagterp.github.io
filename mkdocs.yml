@@ -95,5 +95,6 @@ plugins:
 exclude_docs: |
   /requirements.txt
   /README.md
+  /assets/overrides/sitemap.xml
 
 dev_addr: 127.0.0.1:8005
