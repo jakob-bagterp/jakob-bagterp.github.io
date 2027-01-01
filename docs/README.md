@@ -9,10 +9,10 @@ Overview of the dependencies:
 
 * Build tool: [Zensical](https://zensical.org/)
 
-You can find all the dependencies in the `/docs/requirements.txt` file. How to install them from the root of the project:
+You can find all the dependencies in the `pyproject.toml` file. How to install them from the root of the project:
 
 ```bash
-pip install -r ./docs/requirements.txt
+uv sync --frozen
 ```
 
 ## Build Pipeline
@@ -28,35 +28,28 @@ You can find the workflow files in the `/.github/workflows` directory. For examp
 Basic build command:
 
 ```bash
-zensical build
+uv run zensical build
 ```
 
-For more verbose output and stricter checks, use the following command:
+For a clean build and stricter checks, use the following command:
 
 ```bash
-zensical build --strict
+uv run zensical build --clean --strict
 ```
 
 ### Local Development and Previewing
 To preview the documentation hosted on a local machine, use the following command:
 
 ```bash
-zensical serve
+uv run zensical serve
 ```
 
 ### Troubleshooting
-If you're running a virtual environment with [`venv`](https://docs.python.org/3/library/venv.html) (e.g. created with the command `python3 -m venv .venv`), sometimes the dependencies break for unknown reasons.
+If you're running a virtual environment with [`venv`](https://docs.python.org/3/library/venv.html) (e.g. created with the command `uv venv`), sometimes the dependencies break for unknown reasons.
 
 After activating the virtual environment with the `source .venv/bin/activate` command, try using the following commands instead:
 
 ```bash
-python3 -m zensical build
-python3 -m zensical serve
-```
-
-Or trying executing the commands with a specific version of Python:
-
-```bash
-python3.11 -m zensical build
-python3.11 -m zensical serve
+uv run zensical build
+uv run zensical serve
 ```
