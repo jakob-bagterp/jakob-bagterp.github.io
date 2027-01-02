@@ -47,7 +47,9 @@ jobs:
         run: |
           git ls-files -z 'docs/*.md' | while IFS= read -r -d '' file; do
             lastmod=$(TZ=UTC git log -1 --first-parent --date=short-local --format=%cd -- "$file")
-            perl -i -pe '$_ .= "lastmod: '"$lastmod"'\n" if $. == 1 && /^---\r?$/' "$file"
+            # Add front matter to pages without it. Otherwise, they would silently be missing a date.
+            # Remove any byte order mark and allow trailing spaces as Zensical does, so existing front matter is always found:
+            perl -i -pe 'if ($. == 1) { my $date = "lastmod: '"$lastmod"'\n"; s/^\xEF\xBB\xBF//; $_ = /^---\s*$/ ? "$_$date" : "---\n$date---\n\n$_" }' "$file"
           done
       - name: Build documentation website with Zensical
         run: uv run zensical build --clean --strict
