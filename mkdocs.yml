@@ -84,6 +84,9 @@ extra:
       find what they're searching for. With your consent, you're helping us to
       make our documentation better.
 
+extra_javascript:
+  - assets/javascripts/search-analytics.js
+
 plugins:
   - minify:
       minify_html: true
@@ -95,6 +98,6 @@ plugins:
 exclude_docs: |
   /requirements.txt
   /README.md
-  /assets/overrides/sitemap.xml
+  /assets/overrides/
 
 dev_addr: 127.0.0.1:8005
