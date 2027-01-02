@@ -96,7 +96,6 @@ plugins:
           remove_comments: true
 
 exclude_docs: |
-  /requirements.txt
   /README.md
   /assets/overrides/
 
